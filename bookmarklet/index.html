@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>燼光幻境 キャラクターデータ確認ツール</title>
+<title>燼光幻境 スキルポイント・秘薬確認ブックマークレット</title>
 
 <style>
 :root {
@@ -47,12 +47,18 @@ h1 {
   margin: 8px 0;
   font-size: 24px;
   color: var(--gold);
+  line-height: 1.5;
 }
 
 h2 {
   font-size: 17px;
   color: var(--gold);
   margin-bottom: 8px;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 16px 0 4px;
 }
 
 .version, .note {
@@ -70,16 +76,38 @@ ul, ol {
   padding-left: 24px;
 }
 
+.registration p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+
+.registration p.note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.bookmarklet,
+.copy-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+}
+
 .bookmarklet {
-  display: block;
-  padding: 14px 20px;
-  margin: 16px 0 8px;
+  margin: 16px 0 10px;
   background: var(--gold);
   color: var(--bg);
-  border-radius: 6px;
-  text-decoration: none;
-  text-align: center;
-  font-weight: bold;
+  border: 1px solid var(--gold);
   cursor: grab;
 }
 
@@ -89,12 +117,6 @@ ul, ol {
 
 .bookmarklet:hover {
   background: #f4d18c;
-}
-
-.hint {
-  text-align: center;
-  font-size: 13px;
-  color: var(--muted);
 }
 
 button {
@@ -113,15 +135,26 @@ button:hover {
 }
 
 .copy-button {
-  width: 100%;
-  margin-top: 14px;
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 #copyStatus {
-  min-height: 24px;
   text-align: center;
   color: #9cf07a;
   font-size: 13px;
+}
+
+#copyStatus:not(:empty) {
+  margin-top: 8px;
 }
 
 dialog {
@@ -182,8 +215,8 @@ footer {
 
   <header>
     <div class="note">燼光幻境 攻略ツール</div>
-    <h1>キャラクターデータ確認ツール</h1>
-    <div class="version">Ver.1.0</div>
+    <h1>スキルポイント・秘薬確認ブックマークレット</h1>
+    <div class="version">Ver.1.1</div>
   </header>
 
   <hr>
@@ -191,9 +224,7 @@ footer {
   <section>
     <h2>確認できる情報</h2>
     <ul>
-      <li>総獲得SP</li>
-      <li>使用済みSP</li>
-      <li>未使用SP</li>
+      <li>総獲得SP・使用済みSP・未使用SP</li>
       <li>使用済みスキルの書（推定）</li>
       <li>ステータス秘薬の使用状況</li>
     </ul>
@@ -202,26 +233,18 @@ footer {
   <hr>
 
   <section>
-    <h2>登録方法</h2>
-
-    <p>
-      Ctrl + Shift + B でブックマークバーを表示し、
-      下のボタンをブックマークバーに
-      ドラッグ＆ドロップしてください。
-    </p>
+    <h2>ブックマークレット</h2>
 
     <a id="bookmarklet"
        class="bookmarklet"
        draggable="true"
        href="#">
-      キャラクターデータ確認
+      ブックマークレット
     </a>
 
-    <div class="hint">
-      ドラッグして登録・クリックで登録方法を表示
-    </div>
-
-    <button id="copyButton" class="copy-button">
+    <button id="copyButton"
+            class="copy-button"
+            type="button">
       コードをコピー
     </button>
 
@@ -230,6 +253,37 @@ footer {
     <textarea id="manualCode"
               aria-label="ブックマークレットのコード"
               readonly hidden></textarea>
+
+    <div class="registration">
+
+      <h2>ブラウザ別登録方法</h2>
+
+      <h3>Google Chrome / Microsoft Edge / Safari</h3>
+
+      <p>
+        ブックマークバー（お気に入りバー）を表示し、
+        上のボタンをドラッグ＆ドロップしてください。
+      </p>
+
+      <h3>Mozilla Firefox</h3>
+
+      <p>
+        ボタンを右クリックし、リンクをブックマークに登録してください。<br>
+        またはブックマークツールバーにドラッグしてください。
+      </p>
+
+      <h3>スマートフォン（iPhone / Android）</h3>
+
+      <p>
+        ① コードをコピーをタップ<br>
+        ② 好きなブックマークのURLにコードを置き換えて保存してください。
+      </p>
+
+      <p class="note">
+        ブラウザによって登録・実行方法が異なります。
+      </p>
+
+    </div>
   </section>
 
   <hr>
@@ -237,11 +291,10 @@ footer {
   <section>
     <h2>使用方法</h2>
 
-    <ol>
-      <li>燼光幻境にログインします。</li>
-      <li>登録したブックマークレットをクリックします。</li>
-      <li>キャラクターデータが表示されます。</li>
-    </ol>
+    <p>
+      燼光幻境にログインし、
+      登録したブックマークレットを実行してください。
+    </p>
   </section>
 
   <hr>
@@ -252,7 +305,7 @@ footer {
     <ul class="note">
       <li>キャラクターデータの変更は行いません。</li>
       <li>取得したデータの外部送信は行いません。</li>
-      <li>スキルの書の使用冊数は推定値です。</li>
+      <li>スキルの書の使用冊数は総SPからの計算値です。</li>
       <li>ゲームのアップデートにより利用できなくなる場合があります。</li>
       <li>ゲームの利用規約をご確認のうえご利用ください。</li>
     </ul>
@@ -276,7 +329,7 @@ footer {
       ブックマークバーを表示します。
     </li>
     <li>
-      「キャラクターデータ確認」のボタンを
+      「ブックマークレット」のボタンを
       ブックマークバーにドラッグ＆ドロップします。
     </li>
     <li>
@@ -298,7 +351,16 @@ footer {
 </dialog>
 
 <script>
-const bookmarkletCode = String.raw`javascript:(()=>{const s=window.__game?.s;if(!s){alert("燼光幻境のキャラクターデータを取得できません。\nゲームにログインしてから実行してください。");return;}const elixir=s.elixir??{};if(!Number.isInteger(s.skillTotal)||!Number.isInteger(s.skillPts)||s.skillPts<0||s.skillTotal<s.skillPts||typeof elixir!=="object"||Array.isArray(elixir)){alert("キャラクターデータの取得に失敗しました。");return;}const keys=["str","agi","vit","int","dex","luk"];const values=keys.map(k=>Object.hasOwn(elixir,k)?elixir[k]:0);if(values.some(n=>!Number.isInteger(n)||n<0)){alert("秘薬データの取得に失敗しました。");return;}const jobs=[["adventurer"],["swordsman","scout","mage","priest","merchant","tamer","performer","martialist"],["knight","duelist","ranger","rogue","sorcerer","warlock","prelate","medium","artisan","trader","beastmaster","wildwalker","troubadour","trickster","brawler","qiadept"],["paladin","darkknight","swordsaint","spellblade","sharpshooter","gunner","assassin","ninja","elementalist","chronomancer","summoner","necromancer","bishop","warder","shaman","exorcist","mechanist","alchemist","tycoon","bountyhunter","beastking","dragonrider","druid","warden","bard","battledancer","puppeteer","fatecaster","berserker","spearmaster","warmonk","qimaster"]];const tier=jobs.findIndex(a=>a.includes(s.job));const books=s.skillTotal-(s.lv-1)-tier*3;const bookText=tier>=0&&Number.isInteger(s.lv)&&s.lv>=1&&Number.isInteger(books)&&books>=0?books+"冊（推定）":"未確定";alert("【キャラクターデータ確認】\n\n総獲得SP："+s.skillTotal+"\n使用済みSP："+(s.skillTotal-s.skillPts)+"\n未使用SP："+s.skillPts+"\n使用済みスキルの書："+bookText+"\n\n【ステータス秘薬使用状況】\n"+keys.map((k,i)=>k.toUpperCase()+"："+values[i]+" / 50").join("\n")+"\n\nVer.1.0");})();`;
+
+// ========================================
+// ブックマークレット Ver.1.1
+// ========================================
+
+const bookmarkletCode = String.raw`javascript:(()=>{const s=window.__game?.s;if(!s){alert("Unable to retrieve character data.\nPlease log in to Emberlight Realms first.");return;}const elixir=s.elixir??{};if(!Number.isInteger(s.skillTotal)||!Number.isInteger(s.skillPts)||s.skillPts<0||s.skillTotal<s.skillPts||typeof elixir!=="object"||Array.isArray(elixir)){alert("Failed to retrieve character data.");return;}const keys=["str","agi","vit","int","dex","luk"];const values=keys.map(k=>Object.hasOwn(elixir,k)?elixir[k]:0);if(values.some(n=>!Number.isInteger(n)||n<0)){alert("Failed to retrieve elixir data.");return;}const jobs=[["adventurer"],["swordsman","scout","mage","priest","merchant","tamer","performer","martialist"],["knight","duelist","ranger","rogue","sorcerer","warlock","prelate","medium","artisan","trader","beastmaster","wildwalker","troubadour","trickster","brawler","qiadept"],["paladin","darkknight","swordsaint","spellblade","sharpshooter","gunner","assassin","ninja","elementalist","chronomancer","summoner","necromancer","bishop","warder","shaman","exorcist","mechanist","alchemist","tycoon","bountyhunter","beastking","dragonrider","druid","warden","bard","battledancer","puppeteer","fatecaster","berserker","spearmaster","warmonk","qimaster"]];const tier=jobs.findIndex(a=>a.includes(s.job));const books=s.skillTotal-(s.lv-1)-tier*3;const bookText=tier>=0&&Number.isInteger(s.lv)&&s.lv>=1&&Number.isInteger(books)&&books>=0?books+" (Estimated)":"Unknown";const fmt=k=>String(values[keys.indexOf(k)]).padStart(2,"0");alert("【Skill Point】\n"+(s.skillTotal-s.skillPts)+" (Spent) / "+s.skillTotal+" (Total)\nAvailable "+s.skillPts+"\nBooks Used "+bookText+"\n\n【Elixirs(MAX:50)】\nSTR: "+fmt("str")+" / INT: "+fmt("int")+" / AGI: "+fmt("agi")+"\nDEX: "+fmt("dex")+" / VIT: "+fmt("vit")+" / LUK: "+fmt("luk")+"\n\nVer.1.1");})();`;
+
+// ========================================
+// 登録ページの処理
+// ========================================
 
 const bookmarklet = document.getElementById("bookmarklet");
 const guideDialog = document.getElementById("guideDialog");
@@ -309,7 +371,7 @@ const manualCode = document.getElementById("manualCode");
 // ドラッグ登録用のリンク
 bookmarklet.setAttribute("href", bookmarkletCode);
 
-// 公開ページでクリックした場合は登録方法を表示
+// クリック時は登録案内を表示
 bookmarklet.addEventListener("click", function(event) {
   event.preventDefault();
 
@@ -333,9 +395,10 @@ copyButton.addEventListener("click", async function() {
     manualCode.select();
 
     copyStatus.textContent =
-      "Ctrl + C でコードをコピーしてください。";
+      "表示されたコードをコピーしてください。";
   }
 });
+
 </script>
 
 </body>
