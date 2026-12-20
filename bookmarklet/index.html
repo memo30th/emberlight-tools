@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燼光幻境 キャラクターデータ確認ツール</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #12232f;
+  --panel: #1c303d;
+  --gold: #e6bc68;
+  --text: #e4e9ed;
+  --muted: #a5b3bd;
+  --border: #52636e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Meiryo", "Yu Gothic", sans-serif;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px;
+  background: var(--panel);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+header {
+  text-align: center;
+}
+
+h1 {
+  margin: 8px 0;
+  font-size: 24px;
+  color: var(--gold);
+}
+
+h2 {
+  font-size: 17px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.version, .note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 22px 0;
+}
+
+ul, ol {
+  padding-left: 24px;
+}
+
+.bookmarklet {
+  display: block;
+  padding: 14px 20px;
+  margin: 16px 0 8px;
+  background: var(--gold);
+  color: var(--bg);
+  border-radius: 6px;
+  text-decoration: none;
+  text-align: center;
+  font-weight: bold;
+  cursor: grab;
+}
+
+.bookmarklet:active {
+  cursor: grabbing;
+}
+
+.bookmarklet:hover {
+  background: #f4d18c;
+}
+
+.hint {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.copy-button {
+  width: 100%;
+  margin-top: 14px;
+}
+
+#copyStatus {
+  min-height: 24px;
+  text-align: center;
+  color: #9cf07a;
+  font-size: 13px;
+}
+
+dialog {
+  width: min(500px, calc(100% - 32px));
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+dialog h2 {
+  margin-top: 0;
+}
+
+.close-button {
+  width: 100%;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  margin-top: 10px;
+  padding: 10px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+footer {
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .container {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header>
+    <div class="note">燼光幻境 攻略ツール</div>
+    <h1>キャラクターデータ確認ツール</h1>
+    <div class="version">Ver.1.0</div>
+  </header>
+
+  <hr>
+
+  <section>
+    <h2>確認できる情報</h2>
+    <ul>
+      <li>総獲得SP</li>
+      <li>使用済みSP</li>
+      <li>未使用SP</li>
+      <li>使用済みスキルの書（推定）</li>
+      <li>ステータス秘薬の使用状況</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>登録方法</h2>
+
+    <p>
+      Ctrl + Shift + B でブックマークバーを表示し、
+      下のボタンをブックマークバーに
+      ドラッグ＆ドロップしてください。
+    </p>
+
+    <a id="bookmarklet"
+       class="bookmarklet"
+       draggable="true"
+       href="#">
+      キャラクターデータ確認
+    </a>
+
+    <div class="hint">
+      ドラッグして登録・クリックで登録方法を表示
+    </div>
+
+    <button id="copyButton" class="copy-button">
+      コードをコピー
+    </button>
+
+    <div id="copyStatus" role="status"></div>
+
+    <textarea id="manualCode"
+              aria-label="ブックマークレットのコード"
+              readonly hidden></textarea>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>使用方法</h2>
+
+    <ol>
+      <li>燼光幻境にログインします。</li>
+      <li>登録したブックマークレットをクリックします。</li>
+      <li>キャラクターデータが表示されます。</li>
+    </ol>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>注意事項</h2>
+
+    <ul class="note">
+      <li>キャラクターデータの変更は行いません。</li>
+      <li>取得したデータの外部送信は行いません。</li>
+      <li>スキルの書の使用冊数は推定値です。</li>
+      <li>ゲームのアップデートにより利用できなくなる場合があります。</li>
+      <li>ゲームの利用規約をご確認のうえご利用ください。</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <footer class="note">
+    燼光幻境 非公式攻略ツール
+  </footer>
+
+</main>
+
+<dialog id="guideDialog">
+
+  <h2>ブックマークレットの登録方法</h2>
+
+  <ol>
+    <li>
+      Ctrl + Shift + B を押して
+      ブックマークバーを表示します。
+    </li>
+    <li>
+      「キャラクターデータ確認」のボタンを
+      ブックマークバーにドラッグ＆ドロップします。
+    </li>
+    <li>
+      燼光幻境にログインし、
+      登録したブックマークをクリックします。
+    </li>
+  </ol>
+
+  <p class="note">
+    ドラッグで登録できない場合は、
+    「コードをコピー」を押し、
+    ブックマークのURL欄に貼り付けてください。
+  </p>
+
+  <form method="dialog">
+    <button class="close-button">閉じる</button>
+  </form>
+
+</dialog>
+
+<script>
+const bookmarkletCode = String.raw`javascript:(()=>{const s=window.__game?.s;if(!s){alert("燼光幻境のキャラクターデータを取得できません。\nゲームにログインしてから実行してください。");return;}const elixir=s.elixir??{};if(!Number.isInteger(s.skillTotal)||!Number.isInteger(s.skillPts)||s.skillPts<0||s.skillTotal<s.skillPts||typeof elixir!=="object"||Array.isArray(elixir)){alert("キャラクターデータの取得に失敗しました。");return;}const keys=["str","agi","vit","int","dex","luk"];const values=keys.map(k=>Object.hasOwn(elixir,k)?elixir[k]:0);if(values.some(n=>!Number.isInteger(n)||n<0)){alert("秘薬データの取得に失敗しました。");return;}const jobs=[["adventurer"],["swordsman","scout","mage","priest","merchant","tamer","performer","martialist"],["knight","duelist","ranger","rogue","sorcerer","warlock","prelate","medium","artisan","trader","beastmaster","wildwalker","troubadour","trickster","brawler","qiadept"],["paladin","darkknight","swordsaint","spellblade","sharpshooter","gunner","assassin","ninja","elementalist","chronomancer","summoner","necromancer","bishop","warder","shaman","exorcist","mechanist","alchemist","tycoon","bountyhunter","beastking","dragonrider","druid","warden","bard","battledancer","puppeteer","fatecaster","berserker","spearmaster","warmonk","qimaster"]];const tier=jobs.findIndex(a=>a.includes(s.job));const books=s.skillTotal-(s.lv-1)-tier*3;const bookText=tier>=0&&Number.isInteger(s.lv)&&s.lv>=1&&Number.isInteger(books)&&books>=0?books+"冊（推定）":"未確定";alert("【キャラクターデータ確認】\n\n総獲得SP："+s.skillTotal+"\n使用済みSP："+(s.skillTotal-s.skillPts)+"\n未使用SP："+s.skillPts+"\n使用済みスキルの書："+bookText+"\n\n【ステータス秘薬使用状況】\n"+keys.map((k,i)=>k.toUpperCase()+"："+values[i]+" / 50").join("\n")+"\n\nVer.1.0");})();`;
+
+const bookmarklet = document.getElementById("bookmarklet");
+const guideDialog = document.getElementById("guideDialog");
+const copyButton = document.getElementById("copyButton");
+const copyStatus = document.getElementById("copyStatus");
+const manualCode = document.getElementById("manualCode");
+
+// ドラッグ登録用のリンク
+bookmarklet.setAttribute("href", bookmarkletCode);
+
+// 公開ページでクリックした場合は登録方法を表示
+bookmarklet.addEventListener("click", function(event) {
+  event.preventDefault();
+
+  if (!guideDialog.open) {
+    guideDialog.showModal();
+  }
+});
+
+// コードのコピー
+copyButton.addEventListener("click", async function() {
+  try {
+    await navigator.clipboard.writeText(bookmarkletCode);
+
+    copyStatus.textContent = "コピーしました！";
+    manualCode.hidden = true;
+
+  } catch (error) {
+    manualCode.value = bookmarkletCode;
+    manualCode.hidden = false;
+    manualCode.focus();
+    manualCode.select();
+
+    copyStatus.textContent =
+      "Ctrl + C でコードをコピーしてください。";
+  }
+});
+</script>
+
+</body>
+</html>
