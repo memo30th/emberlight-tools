@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燼光幻境 攻略ツール</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #12232f;
+  --panel: #1c303d;
+  --gold: #e6bc68;
+  --text: #e4e9ed;
+  --muted: #a5b3bd;
+  --border: #52636e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Meiryo", "Yu Gothic", sans-serif;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+
+header {
+  text-align: center;
+  padding: 8px 0 20px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--gold);
+  font-size: 30px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 22px 0;
+}
+
+.tool-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.tool-card h2 {
+  color: var(--gold);
+  font-size: 21px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.version {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.description {
+  font-size: 15px;
+  margin: 14px 0 18px;
+}
+
+.tool-button {
+  display: block;
+  padding: 11px 20px;
+  background: var(--gold);
+  color: var(--bg);
+  text-align: center;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+.tool-button:hover {
+  background: #f4d18c;
+}
+
+.blog-link {
+  display: block;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.blog-link:hover {
+  color: #f4d18c;
+}
+
+.blog-link.pending {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.contact {
+  text-align: center;
+  padding: 4px 0;
+}
+
+.contact h2 {
+  color: var(--gold);
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.contact p {
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+footer {
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .container {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .tool-card {
+    padding: 18px;
+  }
+
+  .tool-card h2 {
+    font-size: 18px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header>
+    <h1>燼光幻境 攻略ツール</h1>
+    <div class="subtitle">Emberlight Realms</div>
+  </header>
+
+  <hr>
+
+  <!-- スキルシミュレーター -->
+  <section class="tool-card">
+
+    <h2>スキルシミュレーター</h2>
+
+    <div class="version">Ver.1.0</div>
+
+    <p class="description">
+      全57職業対応のスキルポイント振り分けツール。
+      ビルドの保存・読み込みにも対応。
+    </p>
+
+    <a class="tool-button" href="./skill-simulator/">
+      ツールを開く
+    </a>
+
+    <a id="simulatorBlog" class="blog-link pending">
+      使い方・更新履歴（準備中）
+    </a>
+
+  </section>
+
+  <!-- ブックマークレット -->
+  <section class="tool-card">
+
+    <h2>スキルポイント・秘薬確認ブックマークレット</h2>
+
+    <div class="version">Ver.1.0</div>
+
+    <p class="description">
+      総獲得SP・使用済みSP・未使用SP・
+      スキルの書・ステータス秘薬の使用状況を確認。
+    </p>
+
+    <a class="tool-button" href="./bookmarklet/">
+      ツールを開く
+    </a>
+
+    <a id="bookmarkletBlog" class="blog-link pending">
+      使い方・更新履歴（準備中）
+    </a>
+
+  </section>
+
+  <hr>
+
+  <!-- 不具合報告・ご要望 -->
+  <section class="contact">
+
+    <h2>不具合報告・ご要望</h2>
+
+    <p id="contactMessage">
+      各ツールの紹介記事にて受付予定です。
+    </p>
+
+    <a id="mainBlog" class="blog-link pending">
+      攻略ブログはこちら（準備中）
+    </a>
+
+  </section>
+
+  <hr>
+
+  <footer>
+    燼光幻境 非公式攻略ツール
+  </footer>
+
+</main>
+
+<script>
+
+// ========================================
+// ブログのURL設定
+// 記事公開後に、"" の中にURLを入力
+// ========================================
+
+const BLOG_URLS = {
+
+  // スキルシミュレーター紹介記事
+  simulator: "",
+
+  // ブックマークレット紹介記事
+  bookmarklet: "",
+
+  // 攻略ブログのトップページ
+  home: ""
+
+};
+
+// ========================================
+// リンク設定処理
+// ========================================
+
+function setBlogLink(id, url, label) {
+
+  const link = document.getElementById(id);
+
+  if (url.trim() !== "") {
+
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = label;
+    link.classList.remove("pending");
+
+  }
+
+}
+
+setBlogLink(
+  "simulatorBlog",
+  BLOG_URLS.simulator,
+  "使い方・更新履歴（ブログ）"
+);
+
+setBlogLink(
+  "bookmarkletBlog",
+  BLOG_URLS.bookmarklet,
+  "使い方・更新履歴（ブログ）"
+);
+
+setBlogLink(
+  "mainBlog",
+  BLOG_URLS.home,
+  "攻略ブログはこちら"
+);
+
+if (
+  BLOG_URLS.simulator.trim() !== "" &&
+  BLOG_URLS.bookmarklet.trim() !== ""
+) {
+
+  document.getElementById("contactMessage").textContent =
+    "各ツールの紹介記事のコメント欄にて受け付けています。";
+
+}
+
+</script>
+
+</body>
+</html>
